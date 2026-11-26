@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [0.90.3] — 2026-11-26
+
+**Docs only. No tag, no image; production stays on v0.88.4.**
+
+- **Folder Standardization done (D-036, D-037).** All four BookOrbit libraries were renamed to one flat folder per book, "Author - Title" or "Author - [Series NN] Title", with BookOrbit's Bulk Rename. Files inside the folders kept their names. Each library was rescanned and compared to its baseline, then swept of the empty folders the rename left behind.
+- **Pattern ratified with one change from D-036.** Up to three authors are listed; more than three becomes the first author plus "et al." (D-037).
+- **Rename-on-metadata-change is now on in all four libraries.** Editing a book's author, title or series in BookOrbit moves its folder at once.
+- **New baselines:** Audiobooks 360, Books 972, Comics 30, FanFiction 1,297. The differences from 2026-11-22 are itemized in `docs/ROADMAP.md`.
+- The empty `_trash` folder left by Liminal v1 was removed from the Books library. v1 has had no library mount since 2026-11-22.
+- `docs/ROADMAP.md`: header, "Where We Left Off", the Folder Standardization section and the inventory updated. `docs/DECISIONS.md`: D-037 added.
+- Version `0.90.2` → `0.90.3`.
 
 ## [0.90.2] — 2026-11-18
 

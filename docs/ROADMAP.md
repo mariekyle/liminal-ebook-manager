@@ -1,15 +1,15 @@
 # Liminal Product Roadmap
 
-> **Last Updated:** November 18, 2026 (v0.90.2 docs-only — decision audit; D-020 to D-028 re-read, eight superseded by D-029 to D-036)
+> **Last Updated:** November 26, 2026 (v0.90.3 docs-only — Folder Standardization done; pattern ratified in D-037)
 > **Status:** **Liminal v1 is frozen as of 2026-11-12 and still running** as a reference and for note capture (D-029, D-032). Library management runs on a BookOrbit server. Liminal v2 is a client over BookOrbit's API with a small store of its own (D-030) and continues in this repository.
-> **Current Focus:** Remove the library mount from v1, then the **Folder Standardization session**, then the fic intake, then the **v2 Decision Sprint**. Nothing in Phase 10 is active; it is kept for history.
+> **Current Focus:** The **fic intake**, then the **v2 Decision Sprint**. Folder Standardization is done (D-037). Nothing in Phase 10 is active; it is kept for history.
 > **Tracking Philosophy:** This roadmap is the single source of truth. No separate spec documents.
 
 ---
 
 ## Where We Left Off (read this first)
 
-Last session: 2026-11-18. Decision audit of D-020 to D-028. Eight were superseded by D-029 to D-036; D-027 stands. No code changed and no BookOrbit setting was touched.
+Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries were renamed to flat "Author - Title" folders with BookOrbit's Bulk Rename, rescanned, and swept of empty folders. The pattern is ratified in D-037. BookOrbit's rename-on-metadata-change is now on in all four libraries: editing a book's author, title or series moves its folder immediately.
 
 ### Standing rules from the audit
 - **One writer.** BookOrbit is the only app that moves, renames or deletes library files (D-029).
@@ -18,7 +18,7 @@ Last session: 2026-11-18. Decision audit of D-020 to D-028. Eight were supersede
 - **Notes are captured in v1** until v2 has note capture (D-032).
 
 ### Do first
-- [ ] **Remove the library mount from the v1 app** (D-029). In TrueNAS Apps, edit the liminal app and remove only the books storage entry. Leave data and backups alone: startup takes a snapshot and aborts if it cannot write one (D-009). If v1 will not start without the mount, put the entry back and delete the `.liminal-library` marker file at the books root instead; that blocks sync (D-008) but not the file actions.
+- [x] **Remove the library mount from the v1 app** (D-029). In TrueNAS Apps, edit the liminal app and remove only the books storage entry. Leave data and backups alone: startup takes a snapshot and aborts if it cannot write one (D-009). If v1 will not start without the mount, put the entry back and delete the `.liminal-library` marker file at the books root instead; that blocks sync (D-008) but not the file actions.
 - [ ] **Read something and take the note in v1.**
 
 ### Recurring
@@ -39,32 +39,28 @@ Last session: 2026-11-18. Decision audit of D-020 to D-028. Eight were supersede
 - [ ] **14 audiobook statuses** from Liminal (`unmatched.csv`), set by hand in BookOrbit.
 - [ ] **Smart Scopes** replacing the empty collections (Reading History → Read; Paused Indefinitely → On Hold; Favs → 5★); delete the four empties and "missing files". Also delete the `fanfic` tag and the Smart Scope built on it (D-033).
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
+- [ ] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.
+- [ ] **Empty-folder sweep after any batch of metadata edits.** With rename-on-metadata-change on, every edit leaves the old folder behind as an empty shell. The sweep commands are in the vault.
+- [ ] **Fics with no EPUB**, to re-download when AO3 allows: A Box For Safekeeping (Dizzle00), Dragon in the Dark (GracefulLioness), A Game of Chess (Kirinin), The War of the Malfoys (MissiAmphetamine), 12 Days of Kinkmas (allofthelights11), Picked and Planted (mightbewriting). Text or HTML only: Escape and Watching, Wishing, Waiting (ambpersand), Playmates Playthings (damnedscribblingwoman).
+- [ ] **Three files BookOrbit cannot read**, in correctly placed folders but not in the library: Money Master the Game (.aax) and Several People Are Typing (.mp4) in Audiobooks; the Aqua Book glossary (.txt) in Books. Convert or leave.
+- [ ] **Hell's Kitchen Movie Club** comics now carry series, number and episode title. Check the ten read correctly on the phone.
 
 ### Next real sessions, in order
 
-**1. Folder Standardization (D-036).** Convention is decided; the pattern is a candidate until it passes the checks.
+**1. Folder Standardization (D-036, D-037). Done 2026-11-26.**
+- [x] Preview checks: no series, many authors, Anonymous and orphan_account, decimal index, sibling files, file names untouched.
+- [x] One fic with sibling formats renamed and checked on disk.
+- [x] FanFiction, Books, Comics, Audiobooks renamed one at a time, each rescanned and compared to baseline.
+- [x] Empty folders left behind by the rename swept from all four libraries.
+- [x] Pattern ratified (D-037). "Reset to shipped default" in BookOrbit is still the undo for the pattern itself.
 
-Before anything is renamed:
-- [ ] v1's library mount is removed (above).
-- [ ] Explain the unexplained counts: Books "6 missing" (a lead: CHANGELOG 0.90.1 records six duplicate records removed from Books); FanFiction "Watcher · 6,919 updated" with watching off; Library Integrity showing 2,643 of 2,730 books present (87 without files).
-- [ ] A backup of BookOrbit's database and a snapshot of the library storage exist.
-- [ ] Author metadata is filled in, so no folder becomes "Unknown Author - …". In progress since 2026-11-18: Audiobooks first, then Books, then Comics. On 2026-11-18 BookOrbit's completeness chart showed about 17% of Audiobooks, 10% of Books and half of Comics with no author written in.
-- [ ] Saga: decide whether the single issues the compendium already covers move to the archive folder. Check which issues the compendium contains first, and keep any it does not. If they move, do it before the rename and clear the resulting "missing" entries, so they are not mistaken for a rename problem.
-
-Candidate pattern, folder then file:
-    <{authors}|Unknown Author> - <[{series} {seriesIndex}] ><{title}|{originalFilename}>/
-    {originalFilename}
-The file line is `{originalFilename}` in every library, so the files inside keep their names. Confirm in the preview that this leaves them untouched, extension included.
-
-Checks in BookOrbit's Result preview, before ratifying the pattern:
-- [ ] a. No series: the group vanishes. Series with no index: does not print `[Series ]`.
-- [ ] b. What `{authors:max3}` prints past three authors, and whether to use it.
-- [ ] c. An author literally named "Anonymous" or "orphan_account" comes through as written, not as "Unknown Author".
-- [ ] d. Two books that resolve to the same folder name: does Bulk Rename skip, suffix or merge?
-- [ ] e. Does Bulk Rename move the whole folder, or only the files BookOrbit tracks? Test on one fic that has sibling formats. FanFiction is 6.34 GB on disk against 1.11 GB reported.
-- [ ] f. A decimal series index (2.5).
-
-Then: all four libraries now share one pattern, so it goes in the shared Folder as Book default and no library needs an override. "Reset to shipped default" is the undo. Rename one library at a time, rescan, and compare book counts before and after.
+| Library    | Books     | Change from 2026-11-22                                                                             |
+| ---------- | --------- | -------------------------------------------------------------------------------------------------- |
+| Audiobooks | 360       | -2: a second copy of Snow Crash and of Project Hail Mary archived                                  |
+| Books      | 972       | -2: two "extras" folders that were never books, archived or kept inside their parent book's folder |
+| Comics     | 30        | +10 added during the session                                                                       |
+| FanFiction | 1,297     | +3: two .txt fics and one .html fic picked up by a scan                                            |
+| **Total**  | **2,659** |                                                                                                    |
 
 **2. Fic intake**, after the pattern is set so new books land flat.
 - [ ] **Ingest `1_import_new`** (2,159 fics from the AO3-outage dumps). Create `Reading/____Book Dock` as a fresh intake folder, point BookOrbit's Book Drop storage at it, fix the 13 EPUB+PDF pairs into folders first, drop the folder in, review in Book Dock, file to FanFiction. Auto-finalize off for the first batch.
@@ -77,6 +73,14 @@ Then: all four libraries now share one pattern, so it goes in the shared Folder 
 - [ ] Then decide: the store's contents and shape; screen inventory against the mockups; how fandom, ship, pairing, rating and warnings are restored from v1.
 
 **4. Stats content session**, any time before v2 item 8. Starting point: the Slice 7 mockup and HP10. Note that BookOrbit's Peak Reading Hours, Reading Clock and Session Archetypes charts are import artifacts (D-035).
+
+| Library    | Books     |
+| ---------- | --------- |
+| Audiobooks | 362       |
+| Books      | 974       |
+| Comics     | 20        |
+| FanFiction | 1,294     |
+| **Total**  | **2,650** |
 
 ---
 

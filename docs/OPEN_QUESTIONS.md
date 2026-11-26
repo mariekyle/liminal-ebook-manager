@@ -37,7 +37,6 @@ Logged 2026-11-15, owners assigned 2026-11-18. Three were closed and removed: sy
 - [ ] **Edit form: emptied fields must clear, not no-op** (series/number; check source URL). Owner: Liminal v2, any edit screen. Depends on the API recon: does sending an empty field clear it?
 
 ### New from the audit
-- [ ] 🟠 **Unexplained counts in BookOrbit.** Books "6 missing"; FanFiction "Watcher · 6,919 updated" with watching off; Library Integrity 2,643 of 2,730 present. Explain before any rename.
 - [ ] 🟠 **Does a second run of `liminal_to_obsidian.py` overwrite notes edited in Obsidian?** Must be known before the final export (ROADMAP, "Before v1 is stopped").
 - [ ] ⚪ **Moon+ import stamps every session at noon.** Is the time of day missing from the Moon+ export, or dropped by the script?
 - [ ] ⚪ **AO3 comes back before the add flow ships.** The add flow is fifth in D-031; if saving fic becomes painful again before then, revisit the order.
