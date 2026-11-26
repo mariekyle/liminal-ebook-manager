@@ -33,13 +33,14 @@ Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries we
 ### Inventory: small, independent, any order
 - [x] **Commit the freeze.** Done, commit c8f249c.
 - [x] **`recovery/` added to .gitignore** (0.90.2 commit).
+- [ ] **By 2026-12-18: delete the pre-rename snapshots.** "before folder rename 2" on the NAS and its counterpart on the BookOrbit storage. They are the only undo for the folder rename; delete once the new layout has had three weeks of normal use. If anything about the rename still looks wrong on that date, fix it first, then delete.
 - [ ] **23 fics missing from disk** (`Missing from BookOrbit.md`). Mostly 2026 Cosmic Dramione Fest. Waiting on AO3 (December). Tides of Moonlight is already in `1_import_new`.
 - [ ] **Moon+ map leftovers.** After new fics land, add their BookOrbit IDs to `moon_map.csv` and rerun the import. Blank rows: Preach (needs a new file), Brave New World (fic, in `1_import_new`), Wife Swapping / The Facility / Final Assignment / IDK My BFF (never real reads; leave blank).
 - [ ] **Status pass from Moon+.** Optional: mark a book Read when its latest Moon+ read reached 95%+.
 - [ ] **14 audiobook statuses** from Liminal (`unmatched.csv`), set by hand in BookOrbit.
 - [ ] **Smart Scopes** replacing the empty collections (Reading History → Read; Paused Indefinitely → On Hold; Favs → 5★); delete the four empties and "missing files". Also delete the `fanfic` tag and the Smart Scope built on it (D-033).
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
-- [ ] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.
+- [x] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.
 - [ ] **Empty-folder sweep after any batch of metadata edits.** With rename-on-metadata-change on, every edit leaves the old folder behind as an empty shell. The sweep commands are in the vault.
 - [ ] **Fics with no EPUB**, to re-download when AO3 allows: A Box For Safekeeping (Dizzle00), Dragon in the Dark (GracefulLioness), A Game of Chess (Kirinin), The War of the Malfoys (MissiAmphetamine), 12 Days of Kinkmas (allofthelights11), Picked and Planted (mightbewriting). Text or HTML only: Escape and Watching, Wishing, Waiting (ambpersand), Playmates Playthings (damnedscribblingwoman).
 - [ ] **Three files BookOrbit cannot read**, in correctly placed folders but not in the library: Money Master the Game (.aax) and Several People Are Typing (.mp4) in Audiobooks; the Aqua Book glossary (.txt) in Books. Convert or leave.
