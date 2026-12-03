@@ -1,18 +1,19 @@
 # Liminal Product Roadmap
 
-> **Last Updated:** November 26, 2026 (v0.90.3 docs-only — Folder Standardization done; pattern ratified in D-037)
+> **Last Updated:** November 30, 2026 (v0.90.4, fic intake done through staging; D-038 to D-040)
 > **Status:** **Liminal v1 is frozen as of 2026-11-12 and still running** as a reference and for note capture (D-029, D-032). Library management runs on a BookOrbit server. Liminal v2 is a client over BookOrbit's API with a small store of its own (D-030) and continues in this repository.
-> **Current Focus:** The **fic intake**, then the **v2 Decision Sprint**. Folder Standardization is done (D-037). Nothing in Phase 10 is active; it is kept for history.
+> **Current Focus:** The **v2 Decision Sprint**. Folder Standardization (D-037) and the fic intake (D-038) are done. Nothing in Phase 10 is active; it is kept for history.
 > **Tracking Philosophy:** This roadmap is the single source of truth. No separate spec documents.
 
 ---
 
 ## Where We Left Off (read this first)
 
-Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries were renamed to flat "Author - Title" folders with BookOrbit's Bulk Rename, rescanned, and swept of empty folders. The pattern is ratified in D-037. BookOrbit's rename-on-metadata-change is now on in all four libraries: editing a book's author, title or series moves its folder immediately.
+Last session: 2026-11-26 to 11-30. Fic intake. Book Dock was dropped (D-038): it cannot group several formats of one work. New books now go through a staging folder: the scripts in `scripts/intake/` build one finished folder per work, Marie reviews, moves the folders into the library and scans. FanFiction went from 1,297 to 3,432. Fic covers are stripped at intake unless marked as keepers (D-039). New files are named "Author - Title" (D-040).
 
 ### Standing rules from the audit
-- **One writer.** BookOrbit is the only app that moves, renames or deletes library files (D-029).
+- **One writer.** BookOrbit is the only app that moves, renames or deletes library files (D-029). The one exception: a finished folder moved in from staging, followed by a scan (D-038).
+- **One way in.** New books go through staging, never Book Dock (D-038).
 - **One home per fact.** Liminal never keeps a copy of a field BookOrbit holds (D-030).
 - **v1 is for looking things up and taking notes.** Never Sync, Full Library Sync, upload, Delete Title, Merge, Remove Format, Replace file, Add files or Empty trash in v1 (D-029).
 - **Notes are captured in v1** until v2 has note capture (D-032).
@@ -33,7 +34,7 @@ Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries we
 ### Inventory: small, independent, any order
 - [x] **Commit the freeze.** Done, commit c8f249c.
 - [x] **`recovery/` added to .gitignore** (0.90.2 commit).
-- [ ] **By 2026-12-18: delete the pre-rename snapshots.** "before folder rename 2" on the NAS and its counterpart on the BookOrbit storage. They are the only undo for the folder rename; delete once the new layout has had three weeks of normal use. If anything about the rename still looks wrong on that date, fix it first, then delete.
+- [ ] **By 2026-12-18: delete the pre-rename snapshots.** "before folder rename 2" on the NAS and its counterpart on the BookOrbit storage. They are the only undo for the folder rename; delete once the new layout has had three weeks of normal use. If anything about the rename still looks wrong on that date, fix it first, then delete. Delete the two "before fic intake" snapshots (taken 2026-11-27) on the same day.
 - [ ] **23 fics missing from disk** (`Missing from BookOrbit.md`). Mostly 2026 Cosmic Dramione Fest. Waiting on AO3 (December). Tides of Moonlight is already in `1_import_new`.
 - [ ] **Moon+ map leftovers.** After new fics land, add their BookOrbit IDs to `moon_map.csv` and rerun the import. Blank rows: Preach (needs a new file), Brave New World (fic, in `1_import_new`), Wife Swapping / The Facility / Final Assignment / IDK My BFF (never real reads; leave blank).
 - [ ] **Status pass from Moon+.** Optional: mark a book Read when its latest Moon+ read reached 95%+.
@@ -42,7 +43,7 @@ Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries we
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
 - [x] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.
 - [ ] **Empty-folder sweep after any batch of metadata edits.** With rename-on-metadata-change on, every edit leaves the old folder behind as an empty shell. The sweep commands are in the vault.
-- [ ] **Fics with no EPUB**, to re-download when AO3 allows: A Box For Safekeeping (Dizzle00), Dragon in the Dark (GracefulLioness), A Game of Chess (Kirinin), The War of the Malfoys (MissiAmphetamine), 12 Days of Kinkmas (allofthelights11), Picked and Planted (mightbewriting). Text or HTML only: Escape and Watching, Wishing, Waiting (ambpersand), Playmates Playthings (damnedscribblingwoman).
+- [ ] **Fics with no EPUB**, to re-download when AO3 allows: A Game of Chess (Kirinin), The War of the Malfoys (MissiAmphetamine), 12 Days of Kinkmas (allofthelights11), Picked and Planted (mightbewriting). Text or HTML only: Escape and Watching, Wishing, Waiting (ambpersand), Playmates Playthings (damnedscribblingwoman).
 - [ ] **Three files BookOrbit cannot read**, in correctly placed folders but not in the library: Money Master the Game (.aax) and Several People Are Typing (.mp4) in Audiobooks; the Aqua Book glossary (.txt) in Books. Convert or leave.
 - [ ] **Hell's Kitchen Movie Club** comics now carry series, number and episode title. Check the ten read correctly on the phone.
 
@@ -63,14 +64,33 @@ Last session: 2026-11-22 to 11-26. Folder Standardization. All four libraries we
 | FanFiction | 1,297     | +3: two .txt fics and one .html fic picked up by a scan                                            |
 | **Total**  | **2,659** |                                                                                                    |
 
-**2. Fic intake**, after the pattern is set so new books land flat.
-- [ ] **Ingest `1_import_new`** (2,159 fics from the AO3-outage dumps). Create `Reading/____Book Dock` as a fresh intake folder, point BookOrbit's Book Drop storage at it, fix the 13 EPUB+PDF pairs into folders first, drop the folder in, review in Book Dock, file to FanFiction. Auto-finalize off for the first batch.
-- [ ] **Old `____To file books` pile.** Send a file listing; shape it for Book Dock; second batch through the same intake.
+**2. Fic intake (D-038 to D-040). Done 2026-11-30.**
+- [x] Book Dock looked at and dropped; its drop folder points at an empty do-not-use folder.
+- [x] Snapshots taken before the first batch.
+- [x] Test batch of 16 folders: duplicate caught, EPUB+PDF pair grouped, series named, PDF-only fic filed.
+- [x] `1_import_new` ingested in seven batches of about 300, each compared to BookOrbit's count after its scan.
+- [x] Held pile decided by hand on a review page: 59 filed, 10 discarded, 4 EPUBs added to books already in the library.
+- [x] The old to-file pile: everything in it was a copy of `1_import_new` except 45 files. Of those, 7 fics and 18 books were filed, 2 audiobooks added, 16 discarded as duplicates, one EPUB replaced an older copy and one HTML was added to its book.
+- [ ] **`2_upgrade_library` (26 files).** Newer copies of fics already in the library. Run them through the version review page; replace in BookOrbit or discard.
+- [ ] **Re-download "artifacts of some strange dream"** from AO3; the copy on hand has no links and no author.
+- [ ] **Type summaries for five fics** that have none in the file: A Kingdom Beside the Sea, A Place Called Home and I Think I May Need You (everythursday), When Hermione Granger Friendzones Draco Malfoy (Schmetterling_99), Wild Wild Hogsmeade (BinkyArrowhead).
+- [ ] **Redeeming Thoughts of Draco Malfoy** (ethereal_mads): the EPUB is the newer copy; the other formats in its folder are the older version. Regenerate or remove them.
+- [ ] **Playmates Playthings** (damnedscribblingwoman): the EPUB in its folder is 5 KB. Open it; if it is empty, remove it and keep the HTML.
+- [ ] **Clean up, after the 2026-12-18 snapshot date:** the emptied source folders and the two discard piles; the old to-file pile and its `covers` folder (1,460 numbered images of unknown origin: look before deleting); the empty old Book Dock folder; the hold folders once they are empty. The staging folder stays; it is the intake.
+
+| Library    | Books     | Change from 2026-11-26                                                        |
+| ---------- | --------- | ----------------------------------------------------------------------------- |
+| Audiobooks | 378       | +18: 16 misfiled audiobooks found and added, 2 from the old to-file pile      |
+| Books      | 993       | +21: published novels that were sitting in the fic piles                      |
+| Comics     | 30        |                                                                               |
+| FanFiction | 3,432     | +2,135 through the staging intake                                             |
+| **Total**  | **4,833** |                                                                               |
 
 **3. v2 Decision Sprint.** Starts with the API recon; nothing is designed before it (D-030).
 - [ ] **HTTPS via Tailscale Serve** for BookOrbit. A prerequisite, not an extra: an installed PWA must be HTTPS and cannot call an HTTP API.
 - [ ] Pull the OpenAPI spec (`SWAGGER_ENABLED=true` for the pull, off after).
 - [ ] Recon questions: which Liminal-only data, if any, BookOrbit can hold; whether a metadata or cover edit made through the API triggers the same write-back to the file as one made in BookOrbit's UI; cover upload; audio streaming and progress sync; what session data is available for stats; whether a v1-to-BookOrbit book ID map exists for carrying notes and links; where the one-way push to Obsidian runs; whether sending an empty field clears it.
+- [ ] Recon for the add flow (D-031 item 5): can a library scan be started through the API, and can book counts per library be read from it. The staging scripts in `scripts/intake/` are the add flow's first version: grouping, the already-owned check, and the cover, summary and naming steps.
 - [ ] Then decide: the store's contents and shape; screen inventory against the mockups; how fandom, ship, pairing, rating and warnings are restored from v1.
 
 **4. Stats content session**, any time before v2 item 8. Starting point: the Slice 7 mockup and HP10. Note that BookOrbit's Peak Reading Hours, Reading Clock and Session Archetypes charts are import artifacts (D-035).

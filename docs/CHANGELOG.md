@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [0.90.4] — 2026-11-30
+
+**Docs and intake scripts. No tag, no image; production stays on v0.88.4.**
+
+### Added
+- **Staging intake scripts** in `scripts/intake/`: `stage_intake.py` (one folder per work, duplicate checks against the libraries, ledger, dry run by default), `cover_review.py` and `strip_covers.py` (pick keeper covers on one page, strip the rest), `add_summaries.py`, `rename_files.py`, `epub_fix.py`, and `held_review.py` and `version_review.py` (decide held works side by side with the library copy).
+
+### Changed
+- **Fic intake done through staging, not Book Dock (D-038).** FanFiction went from 1,297 to 3,432 books in a test batch, seven batches of about 300, a held pile and the extras from the old to-file pile. Every batch was checked against BookOrbit's count after its scan.
+- **Fanfiction covers are stripped at intake unless marked as keepers (D-039).**
+- **New files are named "Author - Title" at intake (D-040, amends D-036).**
+- **New baselines:** Audiobooks 378, Books 993, Comics 30, FanFiction 3,432. The differences from 2026-11-26 are itemized in `docs/ROADMAP.md`.
+- `docs/ROADMAP.md`: header, "Where We Left Off", the standing rules, the inventory and the fic intake section updated. `docs/DECISIONS.md`: D-038 to D-040 added. `docs/OPEN_QUESTIONS.md`: one item closed, two amended, a section added from the intake.
+- Version `0.90.3` → `0.90.4`.
+
 ## [0.90.3] — 2026-11-26
 
 **Docs only. No tag, no image; production stays on v0.88.4.**

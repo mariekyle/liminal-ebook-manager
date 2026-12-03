@@ -28,18 +28,29 @@
 
 > Grouped, deduped, prioritized. Work top-down within each tier.
 
+## 2026-11-30 — from the fic intake (D-038 to D-040)
+
+- [ ] 🟠 **Provider matches can overwrite a fic's title and author.** In BookOrbit's field rules, Title and Authors are set to replace when a provider answers, and providers return published books for fic titles (55% matches were common). Decide: a FanFiction override set to fill gaps only, or no provider fetch for fanfiction at all.
+- [ ] 🟠 **Does BookOrbit rename the files inside a folder when metadata is edited?** "Rename files" is on in every library. D-036 and D-040 both assume file names stay as they are after intake. Edit one test book's title and look at the file names on disk.
+- [ ] 🟠 **AO3 work IDs are gone from most library EPUBs.** Only 34 of the 1,295 EPUBs in FanFiction on 2026-11-26 still carried their AO3 link; the rest were rewritten without it. The intake matched on author and title instead. v2's store should hold the AO3 work ID per fic (it is the only exact duplicate key), restored from v1's source URLs where they exist. Belongs with the fandom, ship and pairing restore in the v2 sprint.
+- [ ] ⚪ **BookOrbit's per-format counts do not always match the files on disk.** EPUB and PDF totals ran one or two off after hand-added formats, while book counts were exact every time. Find out what the format numbers count before relying on them.
+- [ ] ⚪ **Folder listings over the network share go stale after a bulk move.** The staging script refuses to run until the share is reconnected, and needs BookOrbit's count typed in. Reading the count from BookOrbit's API would remove both steps (see the ROADMAP's v2 recon list).
+- [ ] ⚪ **One author, two names.** "Perhaps_Penny (PennilynNovus)" was fixed by hand; the already-owned check treats two pen names as two authors. Same family as "Author aliases" below.
+- [ ] ⚪ **Series written into the title** ("Master Mine Book 1: …", "What Grows in Shadow - Book 2"). The script flags these; each was fixed by hand. Decide whether it should split them itself.
+- [ ] ⚪ **PDF-only fics.** Marie converts these to EPUB in Calibre so BookOrbit can manage the cover. No batch after the cover step needed it, so the script has no conversion step yet.
+- [ ] ⚪ **Intake for Books and Audiobooks.** The scripts were built on fanfiction. Books went through with covers left alone and names fixed by hand afterwards (junk series data, a series missing from book 1); audiobook folders were made by hand from the file's tags. Decide how much of that the script should do.
+
 ## 2026-11-18 — from the decision audit (D-029 to D-036)
 
 ### Proposals from the 2026-10-29 recovery — owners assigned
 Logged 2026-11-15, owners assigned 2026-11-18. Three were closed and removed: sync circuit breaker, move-aware sync and orphan visibility all belong to BookOrbit, the only app that scans. v1 never syncs again (D-029), v2 does not scan, and BookOrbit already shows missing counts. Nothing to build.
-- [ ] **Normalize library layout.** Owner: BookOrbit, via Bulk Rename (D-036). Closes when two Folder Standardization checks pass: what happens when two books resolve to one folder name, and whether untracked sibling files move with their folder.
-- [ ] **Upload importer unescapes HTML entities** (`&amp;` in titles). Owner: Liminal v2, add flow (D-031 item 5). Check at that sprint whether BookOrbit's intake already does it.
+- [ ] **Upload importer unescapes HTML entities** (`&amp;` in titles). Owner: Liminal v2, add flow (D-031 item 5). The staging scripts already unescape titles read from the file (D-038); carry that into the add flow.
 - [ ] **Edit form: emptied fields must clear, not no-op** (series/number; check source URL). Owner: Liminal v2, any edit screen. Depends on the API recon: does sending an empty field clear it?
 
 ### New from the audit
 - [ ] 🟠 **Does a second run of `liminal_to_obsidian.py` overwrite notes edited in Obsidian?** Must be known before the final export (ROADMAP, "Before v1 is stopped").
 - [ ] ⚪ **Moon+ import stamps every session at noon.** Is the time of day missing from the Moon+ export, or dropped by the script?
-- [ ] ⚪ **AO3 comes back before the add flow ships.** The add flow is fifth in D-031; if saving fic becomes painful again before then, revisit the order.
+- [ ] ⚪ **AO3 comes back before the add flow ships.** The add flow is fifth in D-031. Saving fic now goes through the staging scripts (D-038), which need the laptop. If doing that from the phone becomes the pain, revisit the order.
 
 ## 2026-10-02 — from the v0.88.4 download fix session
 

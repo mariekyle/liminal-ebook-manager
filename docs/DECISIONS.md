@@ -29,6 +29,20 @@ _Nothing pending. The compose `user:` placeholder was ratified by Marie 2026-09-
 
 # Log
 
+## D-040 · 2026-11-29 · Files of newly ingested books are named "Author - Title.ext" at intake; files already in a library keep the names they have
+- Why: Many fics share a title (three called Bound, five called Bloodlust), and a file copied out of its folder should still say whose it is. The series stays in the folder name only.
+- Rules out: Renaming files of books already in a library. Renaming inside a folder that holds two files of one format (they would collide; the step skips that folder).
+- Amends: D-036 (files keep their names) for new intake only.
+
+## D-039 · 2026-11-28 · Fanfiction intake strips the embedded EPUB cover unless Marie marks it a keeper; BookOrbit's generated cover is the default for fanfiction
+- Why: Fanfiction has no metadata provider to search for a better cover, and a manual search fails about 80% of the time. BookOrbit cannot swap an embedded cover back to a generated one, but it can write an uploaded cover into the file, so a cover found later still goes on through BookOrbit. Keepers are picked on a one-page cover review before the strip runs. In-story images are never touched.
+- Rules out: Stripping covers in Books, Audiobooks or Comics, where provider search covers the rare bad cover. Revisiting covers of fanfiction filed before 2026-11-28; those were reviewed by hand.
+
+## D-038 · 2026-11-27 · Book Dock is not used; new books enter a library only as finished folders built in a staging folder outside the library, moved in by hand, then scanned
+- Why: Book Dock files each format as its own book and cannot group an EPUB, PDF and HTML of one work, and Marie's normal intake is multi-format. One path that handles every case beats two paths and a rule to remember. The staging scripts (`scripts/intake/`) build one D-037 folder per work from a flat folder of files: they group formats by title and author, clean emoji and trailing punctuation from titles, fill an empty description from the fic's own first page, check every work against the libraries, and copy; they never move or delete a source file. Anything with no author, swapped author and title, a title already in a library under another author, or an exact match is held back for a decision by hand, made on a review page that shows the file beside the library copy. A ledger of staged files stops a retitled book coming back as new. Each batch is verified by comparing BookOrbit's count before and after the scan. Used 2026-11-26 to 11-30: FanFiction went from 1,297 to 3,432.
+- Rules out: Dropping files into Book Dock or uploading through it; its drop folder points at an empty folder holding a do-not-use note. Editing, renaming or deleting anything already inside a library folder outside BookOrbit (D-029 stands; a deletion is done in BookOrbit). Moving a staged folder onto a same-named library folder (Finder's Replace deletes the existing one); a new format for an existing book is dropped into its folder as a file. Applying a provider match to a fic: Title and Authors are set to replace, and a 55% match would overwrite the fic's own. Calling a file new because its name is new; only the author-and-title check against the library counts. Trusting a library folder listing read over the network share after folders were moved in; the script refuses to run unless the listing matches BookOrbit's count.
+- Amends: D-029 (moving a finished folder in from staging is allowed; nothing else is). The ROADMAP's Book Dock intake plan is dropped.
+
 ## D-037 · 2026-11-26 · The D-036 folder pattern is ratified and applied to all four libraries: up to three authors comma-separated, otherwise the first author plus "et al."; files keep their names; BookOrbit's rename-on-metadata-change stays on in every library
 - Why: The pattern passed its preview checks and four Bulk Rename runs (2026-11-22 to 11-26). Final pattern, in the shared Folder as Book default with no library overrides:
     <{authors:max3}|{authors:first} et al.|Unknown Author> - <[{series} {seriesIndex}] ><{title}|{originalFilename}>
