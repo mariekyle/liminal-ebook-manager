@@ -1,4 +1,4 @@
-# Changelog
+ # Changelog
 
 All notable changes to Liminal will be documented in this file.
 
@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [0.90.5] — 2026-12-05
+
+**Docs and intake scripts. No tag, no image; production stays on v0.88.4.**
+
+### Added
+- `scripts/intake/check_against_library.py`: walks a folder at any depth and reports which books are already in a library by author and title. Used to decide whether a folder of downloads can be deleted.
+
+### Changed
+- **Second AO3-outage folder ingested through staging (D-038).** 2,241 EPUBs in nested folders: 1,696 fics filed in six batches and a held pile, 7 novels to Books, the rest already owned, second copies or discards. FanFiction went from 3,432 to 5,128. Every batch was checked against BookOrbit's count, and the whole folder was re-checked against the library before deletion.
+- `stage_intake.py`: `--recursive` reads nested source folders; when a source holds several copies of one work in one format, only the largest is staged; titles and series names escaped twice in the file (`&amp;amp;`) are unescaped.
+- `epub_fix.py` can set a series and its number.
+- **New baselines:** Audiobooks 378, Books 1,001, Comics 30, FanFiction 5,128.
+- `docs/ROADMAP.md`: header, "Where We Left Off", the fic intake section and its table updated. `docs/OPEN_QUESTIONS.md`: three items added.
+- Version `0.90.4` → `0.90.5`.
+
 ## [0.90.4] — 2026-11-30
 
 **Docs and intake scripts. No tag, no image; production stays on v0.88.4.**

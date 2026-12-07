@@ -29,6 +29,40 @@ _Nothing pending. The compose `user:` placeholder was ratified by Marie 2026-09-
 
 # Log
 
+## D-048 · 2026-12-06 · The first prompt batch opens with a write test on one throwaway book: custom fields, rating, status, empty-clears, syncFileWrite, and whether a rating belongs to the book or to the reading attempt
+- Why: Recon passes 2 and 3 were read-only; every write path is untested. Three unknowns decide the edit screens: whether custom fields are settable through PATCH /books/{id}/metadata, whether an empty value clears a field, and what syncFileWrite does to the file. The rating test: rate attempt 1 three stars, start a reread, rate attempt 2 five stars, then read /reading-attempts and the book's rating. If attempt 1 keeps its three stars, D-044 stands; if not, a superseding entry makes the rating book-level.
+- Rules out: Writing any edit-screen prompt before the test report is in. Creating the read-write key before the test session; it gets Edit metadata as its one extra permission.
+
+## D-047 · 2026-12-06 · The first build target is "v1 off": browse, search and filter with reading time across all four libraries, plus note capture with book links, built against the API shapes recorded in recon passes 2 and 3
+- Why: D-031 items 1 and 2, and the ROADMAP's condition for stopping v1. Everything after them (cover generator, wishlist, add flow, reader, player, stats) waits.
+- Rules out: Starting any other screen before those two ship.
+
+## D-046 · 2026-12-06 · Word count for books v1 never saw is computed from the EPUB text by a one-time script and written to the custom field through the API; a typed value always wins over the script; books with no EPUB get no word count and no reading time until one is typed
+- Why: About 3,900 books entered BookOrbit after v1 was frozen. The intake scripts already read EPUBs. The field is editable in BookOrbit's Edit Metadata and in v2's edit form, which also covers physical books.
+- Rules out: Estimating from page count or file size. The script overwriting a value that is already set.
+
+## D-045 · 2026-12-06 · The v1-to-BookOrbit book map is built by matching author and title, with the AO3 work ID as tie-breaker where v1 has a source URL; unmatched rows are reviewed by hand; the map is deleted once the carry-over is verified
+- Why: BookOrbit has no field for v1's IDs and only 34 EPUBs still carry an AO3 identifier. The map is the one-time key for carrying notes, book links, word counts and fanfic fields out of v1.
+- Rules out: Treating the map as a permanent table.
+
+## D-044 · 2026-12-06 · Star ratings, reading status, reading attempts, reading sessions and collection membership are read from and written to BookOrbit; Liminal keeps no copy; a rating belongs to a reading attempt, as in v1, and the book-level rating is BookOrbit's projection of the latest attempt (verified in D-048)
+- Why: All five have full API shapes (recon pass 2): /reading-attempts carries rating per attempt, sessions carry none, and PATCH /reading-history/{attemptId}/rating addresses an attempt. Half stars are behind a BookOrbit feature flag that is off; v2 shows whole stars until it is on.
+- Rules out: Liminal's own sessions or ratings table. Any status logic outside readStatus.
+
+## D-043 · 2026-12-06 · Liminal's own store holds exactly three things: notes (with the Recap template and book links), the not-owned wishlist, and collection covers and descriptions; every row is keyed by BookOrbit's book ID or collection ID
+- Why: These are what BookOrbit cannot hold. Its journal and notebook refuse every API key (recon pass 2), so the note lives in Liminal whatever the journal can do. Collections exist in BookOrbit with no cover or description. Nothing else is left after D-042.
+- Rules out: Any other table keyed by book. Caching BookOrbit data beyond a request.
+
+## D-042 · 2026-12-06 · Liminal-only fields live in BookOrbit as custom fields on all four libraries: Word count (Number), AO3 work URL (Link), Fandom, Ship, Pairing, Content rating, Warnings (Text); several values in one Text field are separated by "; "; estimated reading time is computed from Word count and the words-per-minute setting and never stored
+- Why: Custom fields sort and filter through the same query body BookOrbit's own page sends (custom:< id>, recon pass 3), so browse by fandom, ship and reading time is a live query with no index in Liminal. They are written into the EPUB where file writing is on, so they survive a rescan, a reinstall or a move to another app. BookOrbit has no multi-value type; "contains" on Text covers the browse case and the loss of exact matching is accepted. All four libraries, because per-library scoping is a setting to remember for no gain.
+- Rules out: A Liminal copy of any of these fields (D-030, one home per fact). A browse index in Liminal. BookOrbit genres or tags as the home for fanfic fields.
+- Supersedes: D-033 and D-034 where they say the structured fanfic fields and word counts stay in v1 until v2's store holds them; they go to BookOrbit custom fields instead.
+
+## D-041 · 2026-12-06 · Liminal v2 keeps a backend: the browser talks only to Liminal, and Liminal's backend calls BookOrbit with an API key and passes cover images through
+- Why: BookOrbit sends no cross-origin headers, refuses the preflight, and marks every response and image same-origin only (recon pass 2). A page served from Liminal's origin cannot call it.
+- Rules out: Calling BookOrbit from the PWA. Putting the API key in the browser. Loading BookOrbit thumbnails directly in an img tag.
+- Amends: D-030. "React PWA over BookOrbit's API" now reads "React PWA over Liminal's backend, which is a thin client over BookOrbit's API". The small store of its own stands.
+
 ## D-040 · 2026-11-29 · Files of newly ingested books are named "Author - Title.ext" at intake; files already in a library keep the names they have
 - Why: Many fics share a title (three called Bound, five called Bloodlust), and a file copied out of its folder should still say whose it is. The series stays in the folder name only.
 - Rules out: Renaming files of books already in a library. Renaming inside a folder that holds two files of one format (they would collide; the step skips that folder).

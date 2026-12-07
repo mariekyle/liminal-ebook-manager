@@ -28,6 +28,13 @@
 
 > Grouped, deduped, prioritized. Work top-down within each tier.
 
+## 2026-12-06 — from the v2 Decision Sprint
+
+- [ ] 🟠 **Content rating values.** BookOrbit has no pick-list type, so Explicit / Mature / Teen / General are enforced by Liminal's edit form. Decide the exact list and whether "Not Rated" is a value.
+- [ ] 🟠 **Screen inventory against mockups v5–v8.** Per screen, against the list-item shape (38 keys) and detail shape (58 keys) from recon pass 2. Next session.
+- [ ] ⚪ **Where the one-way Obsidian push runs:** a Liminal endpoint on a schedule, or a script.
+- [ ] ⚪ **/metadata/genres, /tags, /publishers, /series return empty arrays** to a read-only key while browse-counts reports 23,511 genres. Find out what those routes need.
+ 
 ## 2026-11-30 — from the fic intake (D-038 to D-040)
 
 - [ ] 🟠 **Provider matches can overwrite a fic's title and author.** In BookOrbit's field rules, Title and Authors are set to replace when a provider answers, and providers return published books for fic titles (55% matches were common). Decide: a FanFiction override set to fill gaps only, or no provider fetch for fanfiction at all.
@@ -37,17 +44,23 @@
 - [ ] ⚪ **Folder listings over the network share go stale after a bulk move.** The staging script refuses to run until the share is reconnected, and needs BookOrbit's count typed in. Reading the count from BookOrbit's API would remove both steps (see the ROADMAP's v2 recon list).
 - [ ] ⚪ **One author, two names.** "Perhaps_Penny (PennilynNovus)" was fixed by hand; the already-owned check treats two pen names as two authors. Same family as "Author aliases" below.
 - [ ] ⚪ **Series written into the title** ("Master Mine Book 1: …", "What Grows in Shadow - Book 2"). The script flags these; each was fixed by hand. Decide whether it should split them itself.
+- [ ] 🟠 **A source folder's own grouping is lost at intake.** The second fic folder sorted works into folders that meant something (an archive name, a pairing, a theme). The staging script flattens that; the grouping was rescued afterwards into a list (2026-12-05) and is waiting on the API to be applied. Decide whether intake should record the source path per book, and whether v2's add flow should offer "tag, publisher or collection for everything in this folder".
+- [ ] ⚪ **False "author and title swapped" flag.** The script held back Mirage (minervasrevenge) because "Mirage" is also an author's name in the library. The check should need more than a title matching a known author.
+- [ ] ⚪ **Several copies of one work in one source.** The script now stages the largest file and skips the rest (105 in the second folder). Largest is a guess at "most complete"; chapter count or last-updated date would be a better test.
 - [ ] ⚪ **PDF-only fics.** Marie converts these to EPUB in Calibre so BookOrbit can manage the cover. No batch after the cover step needed it, so the script has no conversion step yet.
 - [ ] ⚪ **Intake for Books and Audiobooks.** The scripts were built on fanfiction. Books went through with covers left alone and names fixed by hand afterwards (junk series data, a series missing from book 1); audiobook folders were made by hand from the file's tags. Decide how much of that the script should do.
 
 ## 2026-11-18 — from the decision audit (D-029 to D-036)
 
 ### Proposals from the 2026-10-29 recovery — owners assigned
+
 Logged 2026-11-15, owners assigned 2026-11-18. Three were closed and removed: sync circuit breaker, move-aware sync and orphan visibility all belong to BookOrbit, the only app that scans. v1 never syncs again (D-029), v2 does not scan, and BookOrbit already shows missing counts. Nothing to build.
+
 - [ ] **Upload importer unescapes HTML entities** (`&amp;` in titles). Owner: Liminal v2, add flow (D-031 item 5). The staging scripts already unescape titles read from the file (D-038); carry that into the add flow.
 - [ ] **Edit form: emptied fields must clear, not no-op** (series/number; check source URL). Owner: Liminal v2, any edit screen. Depends on the API recon: does sending an empty field clear it?
 
 ### New from the audit
+
 - [ ] 🟠 **Does a second run of `liminal_to_obsidian.py` overwrite notes edited in Obsidian?** Must be known before the final export (ROADMAP, "Before v1 is stopped").
 - [ ] ⚪ **Moon+ import stamps every session at noon.** Is the time of day missing from the Moon+ export, or dropped by the script?
 - [ ] ⚪ **AO3 comes back before the add flow ships.** The add flow is fifth in D-031. Saving fic now goes through the staging scripts (D-038), which need the laptop. If doing that from the phone becomes the pain, revisit the order.
