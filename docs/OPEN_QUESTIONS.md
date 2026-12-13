@@ -14,13 +14,12 @@
 
 > Marie drops raw items here in any format, from the phone or mid-session. Claude Code triages them at session start: each one gets a priority and a home in BACKLOG (or becomes a decision or a Pipeline queue item), then leaves the Inbox. Nothing else writes here.
 
-- recently received a physical book as a gift and when I went to add it to the library, there was no option to enter word count. For physical books, this should be an option. I had to look up the word count at bookroo and do the calculation manually in a calculator. I have my wpm already set in the app, I'd like to add word count look up as part of whatever book metadata lookup scheme we will be implementing in future. Making the word count field available for physical book though should be super easy to take care of now with an update.
 
 ---
 
 # CURRENT SPRINT GATES
 
-> None. Merge-confirm decisions locked 2026-07-25 (eight decisions + riders); session 2 (v0.85.0) is implementation-only. Next decision sprint on the horizon: date_added semantic (queue #4).
+> Before v2's first release ships: the v1 carry-over and the "unvetted" tag (D-051, D-053). Order of work is in ROADMAP, "Next real sessions", item 4.
 
 ---
 
@@ -28,17 +27,27 @@
 
 > Grouped, deduped, prioritized. Work top-down within each tier.
 
+## 2026-12-13 — from the write test, recon pass 4 and D-050 to D-061
+
+- [ ] 🟠 **Word count for a physical book.** A gift copy had no way to take a word count in v1, and BookOrbit cannot hold a book with no file (D-061). Decide where owned paper copies live, with the wishlist's shape. Also wanted: word count as part of whatever metadata lookup v2 gets.
+- [ ] 🟠 **Book links in notes cannot be fetched as a set.** BookOrbit has no filter by a list of book IDs; it is one request per linked book. Decide before the note-capture release: one request each, or keep the title and author with the link in Liminal's store, which D-043 ruled out as caching.
+- [ ] 🟠 **Hand-set order inside a collection is not writable.** BookOrbit keeps insertion order only. v1's reorder mode has no equivalent. Decide before the Collections screen.
+- [ ] 🟠 **Checklist collections.** BookOrbit collections have no type and no per-book complete mark, and the store holds neither. Decide before the Collections screen.
+- [ ] 🟠 **Cover write routes are untested.** They were kept out of the D-048 test on purpose. A small write test comes before the cover generator's screen.
+- [ ] 🟠 **The field-reading script is untested.** D-051 assumes fandom, ship, rating, warnings, word count and completion can be read from a fic's own front page. No file has been checked, and fics from sites other than AO3 will differ.
+- [ ] 🟠 **Which permission the bulk tag route needs,** and whether writing a tag rewrites the file. Needed for the "unvetted" tag (D-053).
+- [ ] ⚪ **Author filters match part of a name.** "Ann" also finds "Anne" and "Joanna". Genre, tag, collection and library filters are exact. Author pages should go through the author's own book list, not a name filter.
+- [ ] ⚪ **Library and collection filters go by name, not ID.** Renaming either breaks a saved filter, Smart Scopes included.
+- [ ] ⚪ **Book rating goes stale when every read is deleted.** v2 works it out from the attempts (D-060); worth an upstream report.
+- [ ] ⚪ **Leftover tags in BookOrbit.** About 38, mostly intake noise, plus the retired `fanfic` tag (D-033). Clear them before "unvetted" is the only tag that means something.
+- [ ] ⚪ **Search preview stops at ten per group.** Past that, v2 pages the per-kind routes with the same search term.
+
 ## 2026-12-06 — from the v2 Decision Sprint
 
-- [ ] 🟠 **Content rating values.** BookOrbit has no pick-list type, so Explicit / Mature / Teen / General are enforced by Liminal's edit form. Decide the exact list and whether "Not Rated" is a value.
-- [ ] 🟠 **Screen inventory against mockups v5–v8.** Per screen, against the list-item shape (38 keys) and detail shape (58 keys) from recon pass 2. Next session.
 - [ ] ⚪ **Where the one-way Obsidian push runs:** a Liminal endpoint on a schedule, or a script.
-- [ ] ⚪ **/metadata/genres, /tags, /publishers, /series return empty arrays** to a read-only key while browse-counts reports 23,511 genres. Find out what those routes need.
  
 ## 2026-11-30 — from the fic intake (D-038 to D-040)
 
-- [ ] 🟠 **Provider matches can overwrite a fic's title and author.** In BookOrbit's field rules, Title and Authors are set to replace when a provider answers, and providers return published books for fic titles (55% matches were common). Decide: a FanFiction override set to fill gaps only, or no provider fetch for fanfiction at all.
-- [ ] 🟠 **Does BookOrbit rename the files inside a folder when metadata is edited?** "Rename files" is on in every library. D-036 and D-040 both assume file names stay as they are after intake. Edit one test book's title and look at the file names on disk.
 - [ ] 🟠 **AO3 work IDs are gone from most library EPUBs.** Only 34 of the 1,295 EPUBs in FanFiction on 2026-11-26 still carried their AO3 link; the rest were rewritten without it. The intake matched on author and title instead. v2's store should hold the AO3 work ID per fic (it is the only exact duplicate key), restored from v1's source URLs where they exist. Belongs with the fandom, ship and pairing restore in the v2 sprint.
 - [ ] ⚪ **BookOrbit's per-format counts do not always match the files on disk.** EPUB and PDF totals ran one or two off after hand-added formats, while book counts were exact every time. Find out what the format numbers count before relying on them.
 - [ ] ⚪ **Folder listings over the network share go stale after a bulk move.** The staging script refuses to run until the share is reconnected, and needs BookOrbit's count typed in. Reading the count from BookOrbit's API would remove both steps (see the ROADMAP's v2 recon list).
@@ -57,7 +66,6 @@
 Logged 2026-11-15, owners assigned 2026-11-18. Three were closed and removed: sync circuit breaker, move-aware sync and orphan visibility all belong to BookOrbit, the only app that scans. v1 never syncs again (D-029), v2 does not scan, and BookOrbit already shows missing counts. Nothing to build.
 
 - [ ] **Upload importer unescapes HTML entities** (`&amp;` in titles). Owner: Liminal v2, add flow (D-031 item 5). The staging scripts already unescape titles read from the file (D-038); carry that into the add flow.
-- [ ] **Edit form: emptied fields must clear, not no-op** (series/number; check source URL). Owner: Liminal v2, any edit screen. Depends on the API recon: does sending an empty field clear it?
 
 ### New from the audit
 

@@ -29,6 +29,60 @@ _Nothing pending. The compose `user:` placeholder was ratified by Marie 2026-09-
 
 # Log
 
+## D-061 · 2026-12-13 · A title with no file cannot be a BookOrbit book; where owned paper copies live is decided with the wishlist
+- Why: Recon pass 4 read the source: a book's status is present, missing or processing, and every creation path starts from a file. D-046 assumed a physical book could sit in BookOrbit and take a typed word count.
+- Rules out: Planning any screen on the assumption that BookOrbit holds a fileless book.
+- Amends: D-046 (the sentence about physical books is withdrawn). D-043 and D-056 (the store may gain owned titles with no file; not decided here).
+
+## D-060 · 2026-12-13 · The D-048 write test is in: D-044 stands; edit screens clear a field by sending null; a write sent without file sync still reaches the file later; v2 works out a book's rating from its reading attempts
+- Why: Tested on one throwaway book. Custom fields are set through the book's metadata route and come back in the same shape on detail and list items. Null cleared a custom Number, a custom Text, and series name and index. A rating belongs to the attempt: attempt 1 kept three stars after attempt 2 was rated five, and a book-level rating changed only the latest attempt. With file sync off the file was untouched in the moment, but the library's auto-write flushes the whole metadata set later, title and authors included. Custom values are written into the EPUB under the field's key, which is a slug of its label. Deleting every attempt left the book's rating at its last value. Recon pass 4 added: a change to title, authors, series, year or ISBN renames the folder within seconds, so a screen re-reads the book before using a path.
+- Rules out: Treating a write without file sync as database-only. Trusting the book-level rating after attempts are deleted. An empty string or a missing key as the way to clear a field. Using a path from before an edit.
+- Amends: D-048 (closed).
+
+## D-059 · 2026-12-13 · No provider fetch for fanfiction: provider matching is off for every field in the FanFiction library, and v2 offers no provider search on a fic
+- Why: The providers know published books. During the intake they returned confident wrong matches for fics, and the field rules let a match replace title and authors. The fic's own file is the authority for its metadata.
+- Rules out: Auto-fill or provider search on a fic, in BookOrbit or in v2. Turning the FanFiction overrides back on.
+
+## D-058 · 2026-12-13 · When a book has no cover, v2 draws its own from v1's gradient cover and never requests the image
+- Why: BookOrbit answers not-found for the thumbnail and cover of a coverless book and draws its placeholder in the browser (pass 4). Most of FanFiction is coverless since D-039, so this cannot wait for the cover generator (D-031 item 3). The generator replaces the gradient later, and is also how a disliked cover gets swapped for a generated one, which BookOrbit cannot do once a real cover is set.
+- Rules out: Requesting an image for a book flagged as having no cover. Copying BookOrbit's placeholder (D-027). Cover editing in the first release.
+
+## D-057 · 2026-12-13 · v2 shows six reading states mapped from BookOrbit's eight: Unread (unread), TBR (want_to_read), Reading (reading, rereading), Paused (on_hold), Finished (read, skimmed), DNF (abandoned); v2 never writes skimmed
+- Why: TBR and Paused are distinctions worth keeping; rereading is already visible in History as a second attempt. Tones follow S3: Reading teal, Finished sage, the other four neutral. All six labels go through the status-label setting. Home's Currently Reading is Reading only. The status sheet on Book Detail grows from four rows to six; mockup v5 gets that touch-up before its screen prompt.
+- Rules out: Status logic outside this table. A failure colour on DNF or Paused. "Abandoned" rendering anywhere.
+
+## D-056 · 2026-12-13 · Liminal's store holds four things: notes, the not-owned wishlist, covers and descriptions for collections and Smart Scopes, and settings (reading speed and status labels); view choices and recent searches stay in the browser; v2 ignores BookOrbit's collection description field
+- Why: Reading time must come out the same on every device and survive a reinstall, so speed and labels are stored. Grid or list, last sort and recent searches are habits of one screen. Smart Scopes have no description field in BookOrbit, and one home for both kinds is simpler than two. Descriptions the migration left on BookOrbit collections are cleared once the carry-over has loaded v1's into the store.
+- Rules out: Reading or writing BookOrbit's collection description. Reading speed per device. A fifth thing in the store without a decision.
+- Amends: D-043 (three things become four; Smart Scopes named).
+
+## D-055 · 2026-12-13 · Genres hold what came with the file; custom fields hold what Marie decided; v2's "Tags" are BookOrbit's genres, read-only in the first release, filtered by any-of or all-of, and a genre that repeats the book's own Fandom, Ship, Content rating or Warnings is not shown
+- Why: AO3's tags were imported as genres, about 23,500 of them, and can be read from the file again. Nothing is copied. Counts come from the genre list route, which pages, sorts by count and filters by library (pass 4).
+- Rules out: A hand-made fact living in genres. A copy of genres in Liminal. Tag editing before the edit screens.
+
+## D-054 · 2026-12-13 · Custom fields are nine: Word count, Source URL, Fandom, Ship, Pairing, Content rating, Warnings, Category, Completion; Category holds Fiction or Non-Fiction, blank is Uncategorized, and FanFiction is the library; Completion holds Complete or WIP; Content rating holds General, Teen, Mature, Explicit or Not Rated
+- Why: "AO3 work URL" became Source URL because fics come from more than one site, and a field's key is written into the file, so it is named before its first write. Category has no BookOrbit field; it is seeded from the hand-made Non-Fiction genre, which is then removed. Completion is a fact about the work that decides whether to pick it up. Content rating is AO3's five; blank means not recorded, which is not the same as Not Rated; other sites' ratings map onto the five. BookOrbit has no pick-list type, so Liminal's edit form enforces each list.
+- Rules out: Category as a genre match. Renaming a field after its first file write. A value outside its list.
+- Amends: D-042 (seven fields become nine; one renamed).
+
+## D-053 · 2026-12-13 · Books that came in through the bulk intake and were never chosen one by one carry the BookOrbit tag "unvetted"; v2's browse hides them by default, with one toggle to show them
+- Why: v2 browses BookOrbit, which cannot tell the roughly 1,300 fics Marie chose from the roughly 3,800 added in bulk. The unvetted side is marked because it is finite and shrinking; anything added by hand later is vetted with nothing to remember. A tag, because tags have a bulk route and an exact-match filter (pass 4). It is applied from the intake ledger before browse ships.
+- Rules out: Marking the vetted books instead. A list of vetted or unvetted books in Liminal (D-030). Shipping browse before the tag is applied.
+
+## D-052 · 2026-12-13 · From today, new collections and membership changes are made in BookOrbit only
+- Why: Everything in v1 was migrated on 2026-11-11. Anything added to v1 since is a second copy that has to be mirrored by hand.
+- Rules out: Creating or editing collections in v1.
+- Amends: D-029 (v1 is for looking things up and taking notes; collections are no longer edited there).
+
+## D-051 · 2026-12-13 · Browse ships first and alone: read-only browse, search and filter with reading time; note capture is its own release after it; the v1 carry-over runs before browse ships; the word-count script for books v1 never saw is deferred and widened to read the fanfic fields from each file
+- Why: v1 is still where Marie browses, because it is the only place that shows reading time. Browse alone ends that. The books added since the freeze were not chosen one by one and need not show reading time yet. The carry-over (D-045) supplies word counts and fanfic fields for the vetted library; because every write reaches the file (D-060), a snapshot of the library storage is taken before it runs.
+- Rules out: Shipping browse before the carry-over. Running the carry-over without a snapshot. Treating D-046's script as a prerequisite for the first release.
+- Amends: D-047 (one target becomes two releases, browse first). D-046 (deferred; the same pass also fills fandom, ship, pairing, content rating, warnings, completion and source URL from the file's own front page; untested).
+
+## D-050 · 2026-12-13 · Liminal v2 is built beside v1 in this repository: its own top-level folders, a FastAPI and SQLite backend, its own image and its own app, versions from 2.0.0; v1's code is frozen and its image is never promoted again
+- Why: v1 keeps running for notes and reference until the "before v1 is stopped" list is done (D-029), so no v2 release may replace it. A second image and app make "v1 off" a matter of stopping one app. FastAPI again because the backend is a pass-through to BookOrbit (D-041) plus a small store, and v1's notes, backup and snapshot-before-migrate code (D-009) can be lifted. One Publish workflow picks the image by tag prefix and checks the tag against that app's own version string (D-010). The store is its own database file on local disk, never on network storage (D-006), backed up beside v1's under a different prefix. Docs-only releases keep bumping v1's version string until v2's first image.
+- Rules out: A v2 prompt that edits v1's backend or frontend folders. One image that swaps v1 for v2. The v2 store on network storage.
+
 ## D-049 · 2026-12-12 · Audiobookshelf listening history is carried into BookOrbit by a one-time import; Audiobookshelf is no longer a source of anything
 - Why: D-034 listed it as not migrated. The export held 92 books with progress and 185 listening days (2025-06-22 to 2026-11-08). Marie ruled on each book: 53 finished before Audiobookshelf existed get Finished with no date, because the one date they carried was the day they were bulk-marked; 15 get Finished with dates, five of them from the last listening day because playback never reached the end credits; 5 are in progress at a stated percent; 12 get nothing. Listening time counts for the smaller of time listened and position gained, and a session over 30 minutes that ended behind where it started counts for zero, because sleep-through playback inflated the raw total (326 h raw, 274.5 h after the rule).
 - Rules out: Using a bulk-mark date as a finish date. Writing a ruling over what BookOrbit's own player recorded after the switch. Attaching old listening days to a read that is open now: BookOrbit attaches every new manual session to the open attempt, so the sessions for two books being relistened are held until those relistens finish. Inventing reread boundaries Audiobookshelf did not record.

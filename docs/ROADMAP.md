@@ -1,15 +1,15 @@
 # Liminal Product Roadmap
 
-> **Last Updated:** December 12, 2026 (v0.90.6, Audiobookshelf listening history imported into BookOrbit)  
+> **Last Updated:** December 13, 2026 (v0.90.7, v2 decisions D-050 to D-061)  
 > **Status:** **Liminal v1 is frozen as of 2026-11-12 and still running** as a reference and for note capture (D-029, D-032). Library management runs on a BookOrbit server. Liminal v2 is a client over BookOrbit's API with a small store of its own (D-030) and continues in this repository.  
-> **Current Focus:** The **v2 Decision Sprint**. Folder Standardization (D-037) and the fic intake (D-038) are done. Nothing in Phase 10 is active; it is kept for history.  
+> **Current Focus:** **Preparing v2's first release (browse).** The v2 Decision Sprint is closed (D-041 to D-061). Nothing in Phase 10 is active; it is kept for history.  
 > **Tracking Philosophy:** This roadmap is the single source of truth. No separate spec documents.
 
 ---
 
 ## Where We Left Off (read this first)
 
-Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was dropped (D-038): it cannot group several formats of one work. New books now go through a staging folder: the scripts in `scripts/intake/` build one finished folder per work, Marie reviews, moves the folders into the library and scans. Round one (to 11-30) took FanFiction from 1,297 to 3,432; round two (12-03 to 12-05), a second folder of AO3-outage downloads, took it to 5,128. Fic covers are stripped at intake unless marked as keepers (D-039). New files are named "Author - Title" (D-040).
+Last sessions: 2026-12-06 to 12-13. The v2 Decision Sprint ran in two parts: D-041 to D-048 on 12-06 after three API recon passes, and D-050 to D-061 on 12-13 after the D-048 write test and a fourth recon pass. Audiobookshelf's listening history was imported into BookOrbit and Audiobookshelf retired (D-049). v2 is built beside v1 as its own app (D-050). Browse ships first and alone (D-051). The fic intake of 2026-11-26 to 12-05 is described under "Next real sessions", item 2.
 
 ### Standing rules from the audit
 
@@ -18,11 +18,12 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 - **One home per fact.** Liminal never keeps a copy of a field BookOrbit holds (D-030).
 - **v1 is for looking things up and taking notes.** Never Sync, Full Library Sync, upload, Delete Title, Merge, Remove Format, Replace file, Add files or Empty trash in v1 (D-029).
 - **Notes are captured in v1** until v2 has note capture (D-032).
+- **Collections are edited in BookOrbit only** (D-052).
 
 ### Do first
 
 - [x] **Remove the library mount from the v1 app** (D-029). In TrueNAS Apps, edit the liminal app and remove only the books storage entry. Leave data and backups alone: startup takes a snapshot and aborts if it cannot write one (D-009). If v1 will not start without the mount, put the entry back and delete the `.liminal-library` marker file at the books root instead; that blocks sync (D-008) but not the file actions.
-- [ ] **Read something and take the note in v1.**
+- [x] **Read something and take the note in v1.**
 
 ### Recurring
 
@@ -30,9 +31,9 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 
 ### Before v1 is stopped (D-029): all four, no exceptions
 
-- [ ] v2 shows estimated reading time.
-- [ ] v2 has note capture with book links.
-- [ ] Word counts, fanfic fields, book links, and collection covers and descriptions are carried from v1 into v2's store (D-034).
+- [ ] v2 browse shows estimated reading time (D-051).
+- [ ] v2 has note capture with book links (D-032).
+- [ ] The v1 carry-over has run (D-045): word counts and fanfic fields into BookOrbit's custom fields (D-054); notes, book links, and covers and descriptions for collections and Smart Scopes into Liminal's store (D-056).
 - [ ] **Re-run the notes export.** Notes are being captured in v1 again as of 2026-11-18. Run `liminal_to_obsidian.py` against the current library.db and merge into the vault. Check first that the run adds and updates notes without overwriting anything edited in Obsidian since 2026-11-10. v1 does not get stopped until this box is ticked.
 
 ### Inventory: small, independent, any order
@@ -46,7 +47,7 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 - [ ] **14 audiobook statuses** from Liminal (`unmatched.csv`), set by hand in BookOrbit.
 - [x] **Audiobookshelf listening history** imported into BookOrbit (D-049). Done 2026-12-12.
 - [ ] **Held Audiobookshelf sessions.** 40 listening days (We Are Legion 12, Project Hail Mary 28) are not in BookOrbit yet. BookOrbit files any session added while a read is in progress under that read, whatever its date; confirmed by hand on 2026-12-13 with a test session, since deleted. They go in only when neither book has a read in progress: rerun the import, which skips everything already done. Needs a new write key limited to Audiobooks; revoke it after. Checked monthly with the Moon+ rerun.
-- [ ] **By 2026-12-26: delete the "before-abs-import" snapshot** of BookOrbit's storage, once two weeks of normal listening look right.
+- [x] **By 2026-12-26: delete the "before-abs-import" snapshot** of BookOrbit's storage, once two weeks of normal listening look right. -- deleted on 2026-12-12
 - [ ] **Smart Scopes** replacing the empty collections (Reading History → Read; Paused Indefinitely → On Hold; Favs → 5★); delete the four empties and "missing files". Also delete the `fanfic` tag and the Smart Scope built on it (D-033).
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
 - [x] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.
@@ -82,7 +83,7 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 - [x] Held pile decided by hand on a review page: 59 filed, 10 discarded, 4 EPUBs added to books already in the library.
 - [x] The old to-file pile: everything in it was a copy of `1_import_new` except 45 files. Of those, 7 fics and 18 books were filed, 2 audiobooks added, 16 discarded as duplicates, one EPUB replaced an older copy and one HTML was added to its book.
 - [x] Second AO3-outage folder (2,241 EPUBs, nested): 1,696 fics filed in six batches and a held pile of 94 decided by hand (70 filed, 24 discarded); 7 novels to Books; second copies inside the folder skipped. The whole folder was re-checked against the library afterwards: every file is filed, already owned, or a discard.
-- [ ] **Apply the groupings from the second folder in BookOrbit.** Which book belongs to which group is saved in a list kept with the intake working files (not in the repo). Publisher "Granger Enchanted" on 1,427 books; tags Tomione (13), Sirimione (4), AU (21); collections Creature (28), D/H: Draco POV (21), D/H: Smutacular (41), Offspring maintenance (26). 33 files in the list still need matching by hand. To be done through BookOrbit's API, not by hand (see the v2 recon list).
+- [ ] **Apply the groupings from the second folder in BookOrbit.** Which book belongs to which group is saved in a list kept with the intake working files (not in the repo). Publisher "Granger Enchanted" on 1,427 books; tags Tomione (13), Sirimione (4), AU (21); collections Creature (28), D/H: Draco POV (21), D/H: Smutacular (41), Offspring maintenance (26). 33 files in the list still need matching by hand. To be done through BookOrbit's bulk routes, which exist for publisher, tags and collection membership (recon pass 4); needs a write key.
 - [ ] **`2_upgrade_library` (26 files).** Newer copies of fics already in the library. Run them through the version review page; replace in BookOrbit or discard.
 - [ ] **Re-download "artifacts of some strange dream"** from AO3; the copy on hand has no links and no author.
 - [ ] **Type summaries for ten fics** that have none in the file: A Kingdom Beside the Sea, A Place Called Home and I Think I May Need You (everythursday), When Hermione Granger Friendzones Draco Malfoy (Schmetterling_99), Wild Wild Hogsmeade (BinkyArrowhead), Fireworks (anoesis), Three Wizards and a Baby Drabbles (Lizzie_carlile), The Dissolution Law (mia madwyn), Hot Track (QuillVoyager), The Devil Upstairs (HeavenlyDew).
@@ -100,24 +101,35 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 
 - [ ] **Books count.** The Books folder holds 1,001 book folders; 1,000 were expected. Compare with BookOrbit's card and find the extra one if they differ.
 
-**3. v2 Decision Sprint.** Starts with the API recon; nothing is designed before it (D-030).
+**3. v2 Decision Sprint. Done 2026-12-13.**
 
-- [ ] **HTTPS via Tailscale Serve** for BookOrbit. A prerequisite, not an extra: an installed PWA must be HTTPS and cannot call an HTTP API.
-- [ ] Pull the OpenAPI spec (`SWAGGER_ENABLED=true` for the pull, off after).
-- [ ] Recon questions: which Liminal-only data, if any, BookOrbit can hold; whether a metadata or cover edit made through the API triggers the same write-back to the file as one made in BookOrbit's UI; cover upload; audio streaming and progress sync; what session data is available for stats; whether a v1-to-BookOrbit book ID map exists for carrying notes and links; where the one-way push to Obsidian runs; whether sending an empty field clears it.
-- [ ] Recon for bulk changes: can publisher, tags and collection membership be set through the API for a list of books. First use: the groupings from the second fic folder (see Fic intake).
-- [ ] Recon for the add flow (D-031 item 5): can a library scan be started through the API, and can book counts per library be read from it. The staging scripts in `scripts/intake/` are the add flow's first version: grouping, the already-owned check, and the cover, summary and naming steps.
-- [ ] Then decide: the store's contents and shape; screen inventory against the mockups; how fandom, ship, pairing, rating and warnings are restored from v1.
+- [x] HTTPS for BookOrbit (2026-12-06).
+- [x] API shapes: three recon passes on 12-06, a fourth on 12-13. The OpenAPI pull is superseded: its schemas were empty, and request shapes are read from BookOrbit's source at the running version.
+- [x] Decisions D-041 to D-048 (12-06) and D-050 to D-061 (12-13).
+- [x] Screen inventory against the mockups (12-08).
+- [x] D-048 write test on one throwaway book (12-13). Results in D-060.
 
-**4. Stats content session**, any time before v2 item 8. Starting point: the Slice 7 mockup and HP10. Note that BookOrbit's Peak Reading Hours, Reading Clock and Session Archetypes charts are import artifacts (D-035).
+**4. Before the first release. In order.**
 
-|Library|Books|
-|---|---|
-|Audiobooks|362|
-|Books|974|
-|Comics|20|
-|FanFiction|1,294|
-|**Total**|**2,650**|
+- [ ] **By 2026-12-18:** delete the pre-rename and "before fic intake" snapshots (see the inventory).
+- [ ] **Snapshot the library storage and BookOrbit's storage** before any bulk write below (D-051).
+- [x] **Create the six remaining custom fields** on all four libraries: Ship, Pairing, Content rating, Warnings, Category, Completion (D-054). Done 2026-12-13.
+- [ ] **v1 carry-over script** (D-045): build the v1-to-BookOrbit map by author and title, review unmatched rows by hand, dry run, then write word counts and fanfic fields one book at a time (custom fields have no bulk route). Notes, book links, and collection and Smart Scope covers and descriptions wait for the store.
+- [ ] **Seed Category** from the hand-made Non-Fiction genre, then remove that genre and rebuild the Non-Fiction scope on the field (D-054).
+- [ ] **Tag the bulk-intake books "unvetted"** from the intake ledger (D-053). Find which permission the bulk tag route needs.
+- [ ] **Mockup touch-up:** the status sheet on Book Detail v5 goes from four rows to six (D-057).
+
+**5. First release: browse (D-051). Prompts in batches of about three.**
+
+- [ ] v2 skeleton: its own folders, backend and store, Publish by tag prefix, second app on its own HTTPS origin (D-050).
+- [ ] Browse, search and filter across all four libraries with reading time; unvetted hidden by default (D-053); six reading states (D-057); own cover when a book has none (D-058); Tags from genres, read-only (D-055).
+- [ ] Book Detail, read-only.
+
+**6. Second release: note capture with book links (D-032),** then the rest of D-031 in order.
+
+**7. Stats content session**, any time before D-031 item 8. Starting point: the Slice 7 mockup and HP10. Note that BookOrbit's Peak Reading Hours, Reading Clock and Session Archetypes charts are import artifacts (D-035).
+
+**Later, not scheduled:** the field-reading and word-count script for the bulk-intake books (D-046 as amended by D-051); clearing the stale descriptions on BookOrbit collections after the carry-over (D-056); moving books from DNF to Paused by hand where Marie means to return to them (D-057).
 
 ---
 
@@ -136,13 +148,13 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 7. Audio player — chapters, speed, resume
 8. Stats — reads BookOrbit's session data, stores no copy
 
-v1 can be stopped once items 1 and 2 ship and the "Before v1 is stopped" list above is ticked.
+Item 1 ships first and alone, item 2 as its own release after it (D-051). v1 can be stopped once both have shipped and the "Before v1 is stopped" list above is ticked.
 
 **Carried forward from v1:** name, Warm A tokens, `tailwind.config.js` token system, VOICE_AND_TONE, MICROCOPY_LIBRARY, `useStatusLabels` convention ("Abandoned" never renders). Mockups v5–v8 carry forward as design language; each screen is re-checked against the API.
 
 **Dropped with v1:** everything in Phase 10 that assumed Liminal owned the library — 10.1b extraction, 10.3 external search (BookOrbit has 14 providers), 10.6 Moon Reader sync (D-035), 10.7 two-way Obsidian sync (replaced by the one-way push in D-032), duplicates page, merge flows, backups.
 
-**Open questions for the sprint.** See "v2 Decision Sprint" under Where We Left Off.
+**Decided.** D-041 to D-048 and D-050 to D-061. What is still open is in `docs/OPEN_QUESTIONS.md`.
 
 ---
 

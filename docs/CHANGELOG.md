@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [0.90.7] — 2026-12-13
+
+**Docs only. No tag, no image; production stays on v0.88.4.**
+
+### Added
+- **D-048 write test run** against one throwaway book: custom fields are settable and clear with null, a rating belongs to the reading attempt, and a write sent without file sync still reaches the file later (D-060).
+- **Recon pass 4**, read-only: every filter and sort key, the series, author and genre list routes, the bulk routes, and what a coverless book returns.
+
+### Changed
+- `docs/DECISIONS.md`: D-050 to D-061 added. v2 is built beside v1 as its own app (D-050). Browse ships first and alone, after the v1 carry-over (D-051). Collections are edited in BookOrbit only (D-052). Bulk-intake books are tagged "unvetted" and hidden by default (D-053). Custom fields are nine (D-054). Tags are BookOrbit's genres (D-055). The store holds four things (D-056). Six reading states (D-057). v2 draws its own cover when a book has none (D-058). No provider fetch for fanfiction (D-059).
+- `docs/ROADMAP.md`: header, "Where We Left Off", the "before v1 is stopped" list, and the order of work before the first release. The v2 Decision Sprint is marked done.
+- `docs/OPEN_QUESTIONS.md`: six items closed, the Inbox item filed, a new group added from today's findings.
+- Version `0.90.6` → `0.90.7`.
+
 ## [0.90.6] — 2026-12-12
 
 **Docs only. No tag, no image; production stays on v0.88.4.**
