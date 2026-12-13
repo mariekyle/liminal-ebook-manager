@@ -26,7 +26,7 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 
 ### Recurring
 
-- [ ] **First of each month, and before any stats session:** rerun `moonreader_to_bookorbit.py` (D-035). It adds only what is new.
+- [ ] **First of each month, and before any stats session:** rerun `moonreader_to_bookorbit.py` (D-035). It adds only what is new. **Same sitting:** check We Are Legion and Project Hail Mary in BookOrbit. If both are finished and neither has a read in progress, run the held Audiobookshelf sessions (below) and tick that item.
 
 ### Before v1 is stopped (D-029): all four, no exceptions
 
@@ -45,7 +45,7 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 - [ ] **Status pass from Moon+.** Optional: mark a book Read when its latest Moon+ read reached 95%+.
 - [ ] **14 audiobook statuses** from Liminal (`unmatched.csv`), set by hand in BookOrbit.
 - [x] **Audiobookshelf listening history** imported into BookOrbit (D-049). Done 2026-12-12.
-- [ ] **Held Audiobookshelf sessions.** When the We Are Legion and Project Hail Mary relistens are finished and neither book has an open read, rerun the import for the 40 held listening days (12 and 28). Needs a new write key limited to Audiobooks; revoke it after.
+- [ ] **Held Audiobookshelf sessions.** 40 listening days (We Are Legion 12, Project Hail Mary 28) are not in BookOrbit yet. BookOrbit files any session added while a read is in progress under that read, whatever its date; confirmed by hand on 2026-12-13 with a test session, since deleted. They go in only when neither book has a read in progress: rerun the import, which skips everything already done. Needs a new write key limited to Audiobooks; revoke it after. Checked monthly with the Moon+ rerun.
 - [ ] **By 2026-12-26: delete the "before-abs-import" snapshot** of BookOrbit's storage, once two weeks of normal listening look right.
 - [ ] **Smart Scopes** replacing the empty collections (Reading History → Read; Paused Indefinitely → On Hold; Favs → 5★); delete the four empties and "missing files". Also delete the `fanfic` tag and the Smart Scope built on it (D-033).
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
