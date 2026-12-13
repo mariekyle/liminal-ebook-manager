@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [0.90.6] — 2026-12-12
+
+**Docs only. No tag, no image; production stays on v0.88.4.**
+
+### Added
+- **Audiobookshelf history import.** One-time import of listening history into BookOrbit for 76 audiobooks: 53 marked Finished with no date, 15 Finished with dates, 5 in progress at their real position, past reads added to two books being relistened, and 111 listening days (204.5 h) written as sessions. A sleep-through rule trims time the player ran unattended. 40 listening days on the two books being relistened are held (D-049). Tooling is kept outside the repo.
+
+### Changed
+- `docs/DECISIONS.md`: D-049 added. `docs/ROADMAP.md`: header, the inventory list.
+- Version `0.90.3` → `0.90.6` (`backend/main.py` had not been bumped for 0.90.4 and 0.90.5).
+
 ## [0.90.5] — 2026-12-05
 
 **Docs and intake scripts. No tag, no image; production stays on v0.88.4.**

@@ -1,6 +1,6 @@
 # Liminal Product Roadmap
 
-> **Last Updated:** December 5, 2026 (v0.90.5, second AO3-outage folder ingested; FanFiction at 5,128)  
+> **Last Updated:** December 12, 2026 (v0.90.6, Audiobookshelf listening history imported into BookOrbit)  
 > **Status:** **Liminal v1 is frozen as of 2026-11-12 and still running** as a reference and for note capture (D-029, D-032). Library management runs on a BookOrbit server. Liminal v2 is a client over BookOrbit's API with a small store of its own (D-030) and continues in this repository.  
 > **Current Focus:** The **v2 Decision Sprint**. Folder Standardization (D-037) and the fic intake (D-038) are done. Nothing in Phase 10 is active; it is kept for history.  
 > **Tracking Philosophy:** This roadmap is the single source of truth. No separate spec documents.
@@ -44,6 +44,9 @@ Last session: 2026-11-26 to 12-05. Fic intake, in two rounds. Book Dock was drop
 - [ ] **Moon+ map leftovers.** After new fics land, add their BookOrbit IDs to `moon_map.csv` and rerun the import. Blank rows: Preach (needs a new file), Brave New World (fic, in `1_import_new`), Wife Swapping / The Facility / Final Assignment / IDK My BFF (never real reads; leave blank).
 - [ ] **Status pass from Moon+.** Optional: mark a book Read when its latest Moon+ read reached 95%+.
 - [ ] **14 audiobook statuses** from Liminal (`unmatched.csv`), set by hand in BookOrbit.
+- [x] **Audiobookshelf listening history** imported into BookOrbit (D-049). Done 2026-12-12.
+- [ ] **Held Audiobookshelf sessions.** When the We Are Legion and Project Hail Mary relistens are finished and neither book has an open read, rerun the import for the 40 held listening days (12 and 28). Needs a new write key limited to Audiobooks; revoke it after.
+- [ ] **By 2026-12-26: delete the "before-abs-import" snapshot** of BookOrbit's storage, once two weeks of normal listening look right.
 - [ ] **Smart Scopes** replacing the empty collections (Reading History → Read; Paused Indefinitely → On Hold; Favs → 5★); delete the four empties and "missing files". Also delete the `fanfic` tag and the Smart Scope built on it (D-033).
 - [ ] **Upstream issues to file on BookOrbit:** case-sensitive genre filter; Android app Home-tab nav-stack bug; audio speed controls under the Android nav bar; audio player back/forward jumps to the start or end of the book instead of the chapter.
 - [x] **Malformed-bracket check on Books, Comics and Audiobooks.** A series with no number could produce a folder ending in "[Series ]". FanFiction was checked and is clean; the other three were not.

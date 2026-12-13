@@ -29,6 +29,11 @@ _Nothing pending. The compose `user:` placeholder was ratified by Marie 2026-09-
 
 # Log
 
+## D-049 · 2026-12-12 · Audiobookshelf listening history is carried into BookOrbit by a one-time import; Audiobookshelf is no longer a source of anything
+- Why: D-034 listed it as not migrated. The export held 92 books with progress and 185 listening days (2025-06-22 to 2026-11-08). Marie ruled on each book: 53 finished before Audiobookshelf existed get Finished with no date, because the one date they carried was the day they were bulk-marked; 15 get Finished with dates, five of them from the last listening day because playback never reached the end credits; 5 are in progress at a stated percent; 12 get nothing. Listening time counts for the smaller of time listened and position gained, and a session over 30 minutes that ended behind where it started counts for zero, because sleep-through playback inflated the raw total (326 h raw, 274.5 h after the rule).
+- Rules out: Using a bulk-mark date as a finish date. Writing a ruling over what BookOrbit's own player recorded after the switch. Attaching old listening days to a read that is open now: BookOrbit attaches every new manual session to the open attempt, so the sessions for two books being relistened are held until those relistens finish. Inventing reread boundaries Audiobookshelf did not record.
+- Amends: D-034 (the Audiobookshelf item is closed, apart from the held sessions on the ROADMAP).
+
 ## D-048 · 2026-12-06 · The first prompt batch opens with a write test on one throwaway book: custom fields, rating, status, empty-clears, syncFileWrite, and whether a rating belongs to the book or to the reading attempt
 - Why: Recon passes 2 and 3 were read-only; every write path is untested. Three unknowns decide the edit screens: whether custom fields are settable through PATCH /books/{id}/metadata, whether an empty value clears a field, and what syncFileWrite does to the file. The rating test: rate attempt 1 three stars, start a reread, rate attempt 2 five stars, then read /reading-attempts and the book's rating. If attempt 1 keeps its three stars, D-044 stands; if not, a superseding entry makes the rating book-level.
 - Rules out: Writing any edit-screen prompt before the test report is in. Creating the read-write key before the test session; it gets Edit metadata as its one extra permission.
